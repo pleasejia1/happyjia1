@@ -1,0 +1,151 @@
+.container {
+  padding: 30rpx;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+.form-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.required {
+  color: #FF4D4F;
+}
+
+.input {
+  width: 100%;
+  height: 80rpx;
+  border: 1rpx solid #eee;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 30rpx;
+  box-sizing: border-box;
+}
+
+.textarea {
+  width: 100%;
+  height: 160rpx;
+  border: 1rpx solid #eee;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 30rpx;
+  box-sizing: border-box;
+}
+
+.category-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.category-option {
+  padding: 15rpx 25rpx;
+  border-radius: 25rpx;
+  font-size: 26rpx;
+  background: #f5f7fa;
+  color: #666;
+}
+
+.category-option.active {
+  background: #E8F4FD;
+  color: #4A90E2;
+  border: 1rpx solid #4A90E2;
+}
+
+.priority-options {
+  display: flex;
+  gap: 20rpx;
+}
+
+.priority-option {
+  flex: 1;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 28rpx;
+  border: 2rpx solid #eee;
+}
+
+.priority-option.active {
+  border-width: 2rpx;
+  border-style: solid;
+}
+
+.priority-option.high.active {
+  background: #FFF2F0;
+  border-color: #FF4D4F;
+  color: #FF4D4F;
+}
+
+.priority-option.medium.active {
+  background: #FFFBE6;
+  border-color: #FAAD14;
+  color: #FAAD14;
+}
+
+.priority-option.low.active {
+  background: #F6FFED;
+  border-color: #52C41A;
+  color: #52C41A;
+}
+
+.picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80rpx;
+  border: 1rpx solid #eee;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  margin-bottom: 15rpx;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.picker:last-child {
+  margin-bottom: 0;
+}
+
+.picker-arrow {
+  color: #999;
+  font-size: 36rpx;
+}
+
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.switch {
+  transform: scale(0.8);
+}
+
+.reminder-time {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx dashed #eee;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #4A90E2 0%, #6BA3E0 100%);
+  color: white;
+  padding: 28rpx;
+  border-radius: 60rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-top: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(74, 144, 226, 0.4);
+}

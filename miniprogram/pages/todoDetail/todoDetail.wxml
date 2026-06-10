@@ -1,0 +1,148 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+  
+  <view wx:elif="{{todo}}" class="content">
+    <view class="todo-header">
+      <view 
+        class="checkbox {{todo.status === 'completed' ? 'completed' : ''}}"
+        bindtap="toggleComplete"
+      >
+        <text wx:if="{{todo.status === 'completed'}}">✓</text>
+      </view>
+      <text class="todo-title">{{todo.title}}</text>
+    </view>
+
+    <view class="info-section">
+      <view class="info-row">
+        <text class="info-label">分类</text>
+        <text class="info-value">{{getCategoryIcon(todo.category)}} {{todo.category}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">优先级</text>
+        <text class="priority-tag {{todo.priority}}">{{getPriorityText(todo.priority)}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">状态</text>
+        <text class="status-tag {{todo.status}}">{{todo.status === 'pending' ? '待完成' : '已完成'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">截止时间</text>
+        <text class="info-value">{{formatDateTime(todo.deadline)}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">提醒</text>
+        <text class="info-value">{{todo.reminder ? '已开启 (' + formatDateTime(todo.reminderTime) + ')' : '未开启'}}</text>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="description-section">
+      <text class="section-title">详细描述</text>
+      <text class="description-text">{{todo.description || '暂无描述'}}</text>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="time-section">
+      <view class="time-row">
+        <text class="time-label">创建时间</text>
+        <text class="time-value">{{formatDateTime(todo.createdAt)}}</text>
+      </view>
+      <view class="time-row">
+        <text class="time-label">更新时间</text>
+        <text class="time-value">{{formatDateTime(todo.updatedAt)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <view 
+      class="action-btn secondary" 
+      bindtap="toggleComplete"
+    >
+      <text>{{todo.status === 'pending' ? '✓ 标记完成' : '↩️ 取消完成'}}</text>
+    </view>
+    <view class="action-btn secondary" bindtap="goToEdit">
+      <text>✏️ 编辑</text>
+    </view>
+    <view class="action-btn danger" bindtap="confirmDelete">
+      <text>🗑️ 删除</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showEditModal}}" class="modal-mask" bindtap="closeEditModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">编辑待办</text>
+        <text class="modal-close" bindtap="closeEditModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">标题</text>
+          <input 
+            class="input" 
+            placeholder="请输入待办标题" 
+            value="{{editData.title}}" 
+            bindinput="onEditTitleInput"
+          />
+        </view>
+        <view class="form-item">
+          <text class="label">详细描述</text>
+          <textarea 
+            class="textarea" 
+            placeholder="请输入详细描述" 
+            value="{{editData.description}}" 
+            bindinput="onEditDescriptionInput"
+          />
+        </view>
+        <view class="form-item">
+          <text class="label">分类</text>
+          <view class="category-options">
+            <view 
+              wx:for="{{categories}}" 
+              wx:key="item"
+              class="category-option {{editData.category === item ? 'active' : ''}}"
+              data-category="{{item}}"
+              bindtap="selectEditCategory"
+            >
+              {{getCategoryIcon(item)}} {{item}}
+            </view>
+          </view>
+        </view>
+        <view class="form-item">
+          <text class="label">优先级</text>
+          <view class="priority-options">
+            <view 
+              class="priority-option high {{editData.priority === 'high' ? 'active' : ''}}"
+              data-priority="high"
+              bindtap="selectEditPriority"
+            >
+              🔴 高
+            </view>
+            <view 
+              class="priority-option medium {{editData.priority === 'medium' ? 'active' : ''}}"
+              data-priority="medium"
+              bindtap="selectEditPriority"
+            >
+              🟡 中
+            </view>
+            <view 
+              class="priority-option low {{editData.priority === 'low' ? 'active' : ''}}"
+              data-priority="low"
+              bindtap="selectEditPriority"
+            >
+              🟢 低
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn cancel" bindtap="closeEditModal">取消</view>
+        <view class="modal-btn confirm" bindtap="submitEdit">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

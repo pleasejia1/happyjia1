@@ -1,0 +1,118 @@
+<view class="container">
+  <view class="header">
+    <text class="title">📋 我的待办清单</text>
+    <view class="stats">
+      <text class="stats-item">待完成: {{pendingCount}}</text>
+      <text class="stats-item">已完成: {{completedCount}}</text>
+    </view>
+  </view>
+
+  <view class="filter-section">
+    <view class="filter-tabs">
+      <view 
+        class="filter-tab {{currentStatus === 'all' ? 'active' : ''}}" 
+        data-status="all" 
+        bindtap="filterByStatus"
+      >
+        全部
+      </view>
+      <view 
+        class="filter-tab {{currentStatus === 'pending' ? 'active' : ''}}" 
+        data-status="pending" 
+        bindtap="filterByStatus"
+      >
+        待完成
+      </view>
+      <view 
+        class="filter-tab {{currentStatus === 'completed' ? 'active' : ''}}" 
+        data-status="completed" 
+        bindtap="filterByStatus"
+      >
+        已完成
+      </view>
+    </view>
+  </view>
+
+  <view class="category-section">
+    <view class="category-tabs">
+      <view 
+        class="category-tab {{currentCategory === '' ? 'active' : ''}}" 
+        data-category="" 
+        bindtap="filterByCategory"
+      >
+        全部
+      </view>
+      <view 
+        class="category-tab {{currentCategory === '作业' ? 'active' : ''}}" 
+        data-category="作业" 
+        bindtap="filterByCategory"
+      >
+        📚 作业
+      </view>
+      <view 
+        class="category-tab {{currentCategory === '考试' ? 'active' : ''}}" 
+        data-category="考试" 
+        bindtap="filterByCategory"
+      >
+        📝 考试
+      </view>
+      <view 
+        class="category-tab {{currentCategory === '社团' ? 'active' : ''}}" 
+        data-category="社团" 
+        bindtap="filterByCategory"
+      >
+        🎭 社团
+      </view>
+      <view 
+        class="category-tab {{currentCategory === '其他' ? 'active' : ''}}" 
+        data-category="其他" 
+        bindtap="filterByCategory"
+      >
+        📌 其他
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="todo-list" scroll-y>
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+    <view wx:elif="{{todos.length === 0}}" class="empty-state">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无待办事项</text>
+      <text class="empty-hint">点击下方按钮添加新待办</text>
+    </view>
+    <view 
+      wx:for="{{todos}}" 
+      wx:key="_id" 
+      class="todo-item {{item.status === 'completed' ? 'completed' : ''}}"
+      bindtap="goToDetail"
+      data-id="{{item._id}}"
+    >
+      <view 
+        class="checkbox" 
+        catchtap="toggleComplete"
+        data-id="{{item._id}}"
+        data-status="{{item.status}}"
+      >
+        <text wx:if="{{item.status === 'completed'}}">✓</text>
+      </view>
+      <view class="todo-content">
+        <text class="todo-title">{{item.title}}</text>
+        <view class="todo-meta">
+          <text class="todo-category">{{getCategoryIcon(item.category)}} {{item.category}}</text>
+          <text class="priority-tag {{item.priority}}">{{getPriorityText(item.priority)}}</text>
+        </view>
+        <text wx:if="{{item.status === 'pending'}}" class="todo-deadline">
+          ⏰ {{formatDeadline(item.deadline)}}
+        </text>
+        <text wx:else class="todo-completed">✓ 已完成</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="add-btn" bindtap="goToAdd">
+    <text class="add-icon">+</text>
+    <text class="add-text">新增待办</text>
+  </view>
+</view>

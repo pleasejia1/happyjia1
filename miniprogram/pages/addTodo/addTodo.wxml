@@ -1,0 +1,111 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">标题 <text class="required">*</text></text>
+    <input 
+      class="input" 
+      placeholder="请输入待办标题" 
+      value="{{title}}" 
+      bindinput="onTitleInput"
+      maxlength="50"
+    />
+  </view>
+
+  <view class="form-item">
+    <text class="label">详细描述</text>
+    <textarea 
+      class="textarea" 
+      placeholder="请输入详细描述（可选）" 
+      value="{{description}}" 
+      bindinput="onDescriptionInput"
+      maxlength="500"
+    />
+  </view>
+
+  <view class="form-item">
+    <text class="label">分类 <text class="required">*</text></text>
+    <view class="category-options">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="item"
+        class="category-option {{category === item ? 'active' : ''}}"
+        data-category="{{item}}"
+        bindtap="selectCategory"
+      >
+        {{getCategoryIcon(item)}} {{item}}
+      </view>
+    </view>
+  </view>
+
+  <view class="form-item">
+    <text class="label">优先级 <text class="required">*</text></text>
+    <view class="priority-options">
+      <view 
+        class="priority-option high {{priority === 'high' ? 'active' : ''}}"
+        data-priority="high"
+        bindtap="selectPriority"
+      >
+        🔴 高
+      </view>
+      <view 
+        class="priority-option medium {{priority === 'medium' ? 'active' : ''}}"
+        data-priority="medium"
+        bindtap="selectPriority"
+      >
+        🟡 中
+      </view>
+      <view 
+        class="priority-option low {{priority === 'low' ? 'active' : ''}}"
+        data-priority="low"
+        bindtap="selectPriority"
+      >
+        🟢 低
+      </view>
+    </view>
+  </view>
+
+  <view class="form-item">
+    <text class="label">截止时间 <text class="required">*</text></text>
+    <picker mode="date" value="{{deadlineDate}}" bindchange="bindDeadlineDateChange">
+      <view class="picker">
+        <text>{{deadlineDate || '请选择日期'}}</text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </picker>
+    <picker mode="time" value="{{deadlineTime}}" bindchange="bindDeadlineTimeChange">
+      <view class="picker">
+        <text>{{deadlineTime || '请选择时间'}}</text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-item">
+    <view class="switch-row">
+      <text class="label">开启提醒</text>
+      <switch 
+        class="switch" 
+        checked="{{reminder}}" 
+        bindchange="bindReminderChange"
+      />
+    </view>
+    <view wx:if="{{reminder}}" class="reminder-time">
+      <text class="label">提醒时间</text>
+      <picker mode="date" value="{{reminderDate}}" bindchange="bindReminderDateChange">
+        <view class="picker">
+          <text>{{reminderDate || '请选择日期'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+      <picker mode="time" value="{{reminderTime}}" bindchange="bindReminderTimeChange">
+        <view class="picker">
+          <text>{{reminderTime || '请选择时间'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="submitTodo">
+    <text>保存待办</text>
+  </view>
+</view>

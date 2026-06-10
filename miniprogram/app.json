@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/todoList/todoList",
+    "pages/addTodo/addTodo",
+    "pages/todoDetail/todoDetail",
+    "pages/index/index"
+  ],
+  "window": {
+    "backgroundColor": "#F5F7FA",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "校园待办清单",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
